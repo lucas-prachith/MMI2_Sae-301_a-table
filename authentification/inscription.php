@@ -51,7 +51,7 @@ if (isset($_GET['err']) == 'email') {
 <?php
 }
 else { echo "veuillez vous déconnecter";
-echo "<a href=\"deconnect.php\"> se déconnecter </a>"; }
+echo "<a href=\"deconnect.php\"> Se déconnecter </a>"; }
 ?>
 
 
