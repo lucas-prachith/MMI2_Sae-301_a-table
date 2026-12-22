@@ -14,16 +14,17 @@ session_start();
 <h1>Battle Food</h1>
 
 <?php
-if (isset($_SESSION['login'])){?>
+// var_dump($_SESSION);
+if (isset($_SESSION['pseudo'])){?>
 
-<div class="bonjour-container"><span class="bonjour">Bonjour <?php echo $_SESSION['login'];?></span></div>
+<div class="bonjour-container"><span class="bonjour">Bonjour <?php echo $_SESSION['pseudo'];?></span></div>
 
 <?php
 }
 ?>
 
 <?php
-if(isset($_SESSION['login'])){
+if(isset($_SESSION['pseudo'])){
 echo "<a class=\"btn-connecter\" href=\"authentification/deconnect.php\">Se déconnecter</a>";
 } else {
 echo "<a class=\"btn-connecter\" href=\"authentification/connect.php\">Se connecter</a><br>";

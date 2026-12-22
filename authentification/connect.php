@@ -20,20 +20,36 @@ session_start();
 <h1>Se connecter</h1>
 <?php
 
-require "/../connexion.php";
+require "../connexion.php";
 
 if (isset($_GET['err'])){
-echo "Erreur de login ou de mot de passe";}
+echo "Erreur de mail ou de mot de passe";}
 ?>
 
-<form action="traitelogin.php">
+<form action="traite_connexion.php" method="POST">
+
+    <div>
+        <label for="email">E-mail :</label>
+        <input type="text" id="email" name="email" required>
+    </div>
+
+    <div>
+        <label for="mdp">Mot de passe :</label>
+        <input type="password" id="mdp" name="mdp" required>
+    </div>
+
+    <button type="submit">Se connecter</button>
+
+</form>
+
+<!-- <form action="traitelogin.php">
 Login : <br>
 <input type="text" name="login">
 <br>
 Mot de passe : <br> 
 <input type="password" name="mdp">
 <br>
-<button type="submit">Valider</button>
+<button type="submit">Valider</button> -->
 
 </form>
 </div>
