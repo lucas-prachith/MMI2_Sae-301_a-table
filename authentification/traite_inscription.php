@@ -28,7 +28,7 @@ if ($utilisateur['email'] == $_POST['email']) {
 }
 
 else {
-$requete= "INSERT INTO utilisateur (pseudo, email, mot_de_passe)  VALUES (:pseudo,:email,:mdp,:date_inscription)";
+$requete= "INSERT INTO utilisateur (pseudo, email, mot_de_passe, date_inscription)  VALUES (:pseudo,:email,:mdp,:date_inscription)";
 $stmt= $db->prepare($requete);
 $stmt->bindValue(':pseudo',$_POST["pseudo"] , PDO::PARAM_STR); 
 $stmt->bindValue(':email',$_POST["email"] , PDO::PARAM_STR); 
