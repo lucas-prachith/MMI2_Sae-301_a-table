@@ -14,7 +14,7 @@ if ($result=$stmt->fetch(PDO::FETCH_ASSOC)){
 		$_SESSION['email']=$result['email'];
 		$_SESSION['id']=$result['id_utilisateur'];
         $_SESSION['pseudo'] = $result['pseudo'];
-		header ('Location:../index.php');
+		header ('Location:../accueil.php');
 	} else {
 		header ('Location:connect.php?err=mdp');}
 
