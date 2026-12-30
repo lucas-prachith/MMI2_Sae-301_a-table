@@ -1,3 +1,4 @@
+/* pour coller en bas de la page le menu*/
 .menu {
     position: fixed;
     bottom: 0;
@@ -6,25 +7,26 @@
     background: #1a1a1a;
 }
 
-/* coller en bas de la page*/
+
 .menu ul {
     display: flex;
     justify-content: space-around;
     align-items: center;
     list-style: none;
     margin: 0;
-    padding: 0px 16px 0 16px;
+    padding: 5px 16px 5px 16px;
 }
 
 .menu a {
     display: flex;
     justify-content: center;
     align-items: center;
+    /* zone facile à toucher sur mobile (conforme à Opquast)*/
     width: 48px;
     height: 48px;
 }
 
-/* zone facile à toucher */
+
 .menu img {
     width: 40px;
     height: 40px;
@@ -39,16 +41,25 @@
 } */
 
 .menu .item-publication {
-    transform: translateY(-20px); 
+    transform: translateY(-20px);
 }
 
-.menu .item-publication img{
+.menu .item-publication img {
     width: 36px;
     height: 36px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+    transform: scale(1);
+}
+
+/* (Essaye de faire une animationde rebond sur l'icone de navigation) */
+.menu .item-publication img:active{
+    transform: scale(0.9);
 }
 
 /* recentre de la moitié de sa largeur et ajoute un cercle de fond*/
 .menu .publication {
+    margin-inline: auto;
     width: 60px;
     height: 60px;
     border-radius: 50%;
@@ -56,13 +67,39 @@
     border: 2px solid #1a1a1a;
 }
 
+/* mettre un contour blanc sur la page ou l'utilisateur se trouve actuellement */
 .menu a[aria-current="page"] {
-    box-shadow: inset 0 -3px 0 white;
+    /* box-shadow: inset 0 -3px 0 white; */
+    outline: 2px solid white;
+    border-radius: 15px;
 }
 
-/* page active */
+/* Focus du clavier */
 .menu a:focus-visible {
     outline: 3px solid #ffd54a;
 }
 
-/* clavier */
+/* Barre du haut avec logo _____________________________________________________________________________________*/
+
+body {
+    margin: 0;
+    padding-bottom: 90px;
+}
+
+.barre-haut {
+    position: sticky;
+    /* reste en haut quand on défile */
+    top: 0;
+    z-index: 1;
+    /* passe au-dessus du contenu */
+    height: 42px;
+    background: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.barre-haut img {
+    display: block;
+    height: 32px;
+}

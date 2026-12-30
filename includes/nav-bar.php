@@ -1,7 +1,7 @@
 <!-- Il s'agit d'éviter de recopier la nav bar sur toutes les pages -->
 <!-- et de les appeler quand on a besoin grâce au PHP avec require_once ("once" qui permet d'éviter de recharger l'information si elle a déjà été chargé) -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,14 +12,14 @@
 
 
 <?php
-require_once __DIR__ . '/init.php';
+require_once __DIR__ . '/init.php'; //si user est connecté, vérifier s'il a déjà publié son palt du jour
 $page = basename($_SERVER['SCRIPT_NAME']); // nom du fichier affiché, ex. "combat.php"
 ?>
 
-<nav class="menu" aria-label="Navigation principale">
+<nav class="menu">
     <ul>
         <li>
-            <a href="index.php" <?php if ($page == 'index.php') { echo 'aria-current="page"'; } ?>>
+            <a href="accueil.php" <?php if ($page == 'accueil.php') { echo 'aria-current="page"'; } ?>>
                 <img src="images/icons/accueil.svg" alt="Accueil"></a>
         </li>
         <li>
@@ -27,7 +27,8 @@ $page = basename($_SERVER['SCRIPT_NAME']); // nom du fichier affiché, ex. "comb
                 <img src="images/icons/notation.svg" alt="Notation"></a>
         </li>
 
-        <?php if ($aPublie == false) { // rien publié aujourd'hui ?>
+        <?php if ($aPublie == false && isset($_SESSION['id'])) { ?> 
+        <!-- Si rien est publié aujourd'hui et que l'utilisateur est connecté à son compte, affiche le btn-publication de plat du jour-->
             <li class="item-publication">
                 <a class="publication" href="publication.php" <?php if ($page == 'publication.php') { echo 'aria-current="page"'; } ?>>
                     <img src="images/icons/publication.svg" alt="Publication"></a>
@@ -44,4 +45,6 @@ $page = basename($_SERVER['SCRIPT_NAME']); // nom du fichier affiché, ex. "comb
         </li>
     </ul>
 </nav>
-
+<div class="barre-haut">
+  <a href="accueil.php"><img src="images/logo.png" alt="Battle Food, accueil"></a>
+</div>
