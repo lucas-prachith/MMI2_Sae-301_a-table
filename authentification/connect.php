@@ -8,33 +8,32 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion - Battle Food</title>
+     <link rel="stylesheet" href="../css/style.css">
+
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<h1>Se connecter</h1>
-<?php
+<main class="compte">
+    <h1>Se connecter</h1>
+    <p>Vous n'avez pas de compte ?  <br> 
+    <a href="inscription.php">Créer un compte</a></p>
 
-require "../connexion.php";
+    <form class="carte" action="traite_connexion.php" method="POST">
+        <?php if (isset($_GET['err'])) { ?>
+            <p class="erreur" role="alert">Erreur d'identifiant ou de mot de passe</p>
+        <?php } ?>
 
-if (isset($_GET['err'])){
-echo "Erreur de mail ou de mot de passe";}
-?>
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
 
-<form action="traite_connexion.php" method="POST">
+        <label for="mdp">Mot de passe</label>
+        <input type="password" id="mdp" name="mdp" autocomplete="current-password" required>
 
-    <div>
-        <label for="email">E-mail :</label>
-        <input type="text" id="email" name="email" required>
-    </div>
-
-    <div>
-        <label for="mdp">Mot de passe :</label>
-        <input type="password" id="mdp" name="mdp" required>
-    </div>
-
-    <button type="submit">Se connecter</button>
-
-</form>
-</div>
+        <button type="submit">Se connecter</button>
+    </form>
+</main>
 </body>
 </html>

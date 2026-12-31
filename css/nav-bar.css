@@ -103,3 +103,10 @@ body {
     display: block;
     height: 32px;
 }
+
+.retour {
+    position: absolute;
+    left: 12px;
+    color: white;
+    text-decoration: none;
+}
