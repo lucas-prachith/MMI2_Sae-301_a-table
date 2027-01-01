@@ -1,3 +1,5 @@
+// Aide IA Claude : https://claude.ai/share/7f75bf2e-9c27-47ca-9838-7ad360d4d992
+
 const formulaire = document.querySelector('#formulaire');
 const etapes = document.querySelectorAll('.etape');   // les 4 blocs
 let actuelle = 0;                                     // on commence à la photo
@@ -8,12 +10,7 @@ function afficher(n) {
     actuelle = n;
     etapes[n].querySelector('h2').focus();            // le lecteur d'écran annonce l'étape
 
-    if (n === 3) {                                    // dernière étape : le résumé
-        // textContent affiche du texte, jamais du code HTML
-        document.querySelector('#resume').textContent =
-            'Plat : ' + formulaire.elements.nom_plat.value +
-            ' (' + formulaire.elements.type.value + ')';
-    }
+    if (n === 3) remplirResume();   // seulement à la dernière étape
 }
 
 document.querySelectorAll('.suivant').forEach(bouton => {
@@ -41,3 +38,25 @@ formulaire.addEventListener('keydown', evenement => {
         evenement.preventDefault();
     }
 });
+
+
+
+
+
+function remplirResume() {
+    const champs = formulaire.elements;      // tous les champs, rangés par leur "name"
+
+    // écrit un texte dans une case ; s'il est vide, on le signale
+    const ecrire = (id, texte) => {
+        document.querySelector(id).textContent = texte || 'Non renseigné';
+    };
+
+    ecrire('#r-nom', champs.nom_plat.value);
+    ecrire('#r-type', champs.type.value);
+    ecrire('#r-mot', champs.mot_cle.value);
+    ecrire('#r-ingredients', champs.ingredients.value);
+    ecrire('#r-description', champs.description.value);
+
+    // reprend la photo déjà affichée à la première étape
+    document.querySelector('#resume-photo').src = document.querySelector('#apercu').src;
+}

@@ -9,6 +9,7 @@ session_start();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion/Créer mon Compte - BattleFood</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/nav-bar.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -1,17 +1,8 @@
-<!-- Il s'agit d'éviter de recopier la nav bar sur toutes les pages -->
-<!-- et de les appeler quand on a besoin grâce au PHP avec require_once ("once" qui permet d'éviter de recharger l'information si elle a déjà été chargé) -->
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Accueil - Battle Food</title>
-     <link rel="stylesheet" href="css/nav-bar.css">
-    
-</head>
 
 
 <?php
+// Il s'agit d'éviter de recopier la nav bar sur toutes les pages
+// et de les appeler quand on a besoin grâce au PHP avec require_once (once qui permet d'éviter de recharger l'information si elle a déjà été chargé)
 require_once __DIR__ . '/init.php'; //si user est connecté, vérifier s'il a déjà publié son palt du jour
 $page = basename($_SERVER['SCRIPT_NAME']); // nom du fichier affiché, ex. "combat.php"
 ?>

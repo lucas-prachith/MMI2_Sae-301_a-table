@@ -1,3 +1,5 @@
+// Aide IA Claude : https://claude.ai/share/7f75bf2e-9c27-47ca-9838-7ad360d4d992
+
 const video = document.querySelector('#video');
 const canvas = document.querySelector('#canvas');
 const apercu = document.querySelector('#apercu');
@@ -26,7 +28,7 @@ async function ouvrirCamera() {               // async : on attend la réponse d
         apercu.hidden = true;
         message.textContent = '';
     } catch (erreur) {                        // refus, pas de caméra ou pas de HTTPS
-        message.textContent = 'Caméra indisponible : choisis une photo ci-dessous.';
+        message.textContent = 'Caméra indisponible (' + erreur.name + ') : choisis une photo ci-dessous.';
     }
 }
 

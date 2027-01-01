@@ -20,11 +20,14 @@ body {
     /* image, sinon gris */
 }
 
-h1,h2,h3,h4 {
+h1,
+h2,
+h3,
+h4 {
     font-family: "Sour Gummy", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
 }
 
 
@@ -57,7 +60,7 @@ h1,h2,h3,h4 {
 .carte label {
     display: block;
     margin-bottom: 4px;
-    font-weight: bold;
+    font-weight: 700;
 }
 
 .carte input {
@@ -76,6 +79,7 @@ h1,h2,h3,h4 {
 
 /* champ en cours de saisie */
 .carte button {
+    font-family: "Montserrat", sans-serif;
     display: block;
     margin-left: auto;
     /* pousse le bouton à droite */
@@ -84,23 +88,202 @@ h1,h2,h3,h4 {
     border-radius: 8px;
     background: #c9121f;
     color: white;
-    font-weight: bold;
+    font-weight: 700;
     cursor: pointer;
 }
 
 .erreur {
     color: #a30f19;
-    font-weight: bold;
+    font-weight: 700;
     text-align: center;
 }
 
 /* ===== 5. PUBLICATION ===== */
-#video,
+/* #video,
 #apercu {
     max-width: 100%;
+} */
+
+/* ===== 5. PUBLICATION ===== */
+
+/* IMPORTANT : ce qui est "hidden" reste caché, même avec les display du dessous */
+#formulaire [hidden] {
+    display: none;
+}
+
+.titre-publication {
+    text-align: center;
+    font-size: 1.4rem;
+    margin: 24px 16px 16px;
+}
+
+/* la colonne centrée */
+.formulaire {
+    max-width: 400px;
+    margin: auto;
+    padding: 0 16px 32px;
+}
+
+/* chaque étape empile ses éléments */
+.etape {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-inline: 24px;
+}
+
+.etape h2 {
+    margin: 0;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+/* cadre blanc pour toutes les étapes SAUF la première (la photo) */
+.etape:not(:first-of-type) {
+    background: white;
+    color: #1a1a1a;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.etape:not(:first-of-type) h2 {
+    color: #c9121f;
+}
+
+/* photo : direct de la caméra et aperçu */
+#video,
+#apercu {
+    display: block;
+    width: 100%;
+    max-height: 55vh;
+    /* laisse la place aux boutons */
+    object-fit: cover;
+    /* remplit le cadre sans déformer */
+    border: 3px solid white;
+    border-radius: 12px;
+}
+
+/* champs de saisie */
+.etape label {
+    font-weight: bold;
+}
+
+.etape input[type="text"],
+.etape textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #1a1a1a;
+    border-radius: 12px;
+    font: inherit;
+    /* même police que la page */
+}
+
+.etape textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.etape input:user-invalid,
+.etape textarea:user-invalid {
+    border-color: #c9121f;
+}
+
+/* erreur */
+
+/* type de plat : les 3 choix sur une ligne */
+.etape fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.etape legend {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.etape input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #c9121f;
+    vertical-align: middle;
+}
+
+/* boutons blancs (ouvrir, reprendre) */
+.etape button {
+    align-self: center;
+    /* ne prend pas toute la largeur */
+    padding: 12px 20px;
+    border: 1px solid #1a1a1a;
+    border-radius: 10px;
+    background: white;
+    color: #1a1a1a;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* boutons rouges (valider, suivant, publier) */
+.etape .suivant,
+.etape button[type="submit"] {
+    background: #c9121f;
+    color: white;
+    border-color: #c9121f;
+}
+
+/* le déclencheur rond, comme un appareil photo */
+.etape #prendre {
+    width: 68px;
+    height: 68px;
+    padding: 0;
+    border-radius: 50%;
+    border: 4px solid #bbb;
+    font-size: 0;
+    /* texte invisible, mais toujours lu par les lecteurs d'écran */
 }
 
 /* la photo ne déborde pas */
+
+.pastilles {
+    align-self: center;
+    /* centrée, sans être étirée par flexbox */
+    width: 157px;
+    /* sa taille d'origine */
+    max-width: 100%;
+}
+
+.label-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#resume-photo {
+    align-self: center;
+    width: 140px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* recadre sans déformer */
+#resume {
+    margin: 0;
+}
+
+#resume dt {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#resume dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* les longs mots passent à la ligne */
 
 /* ===== 6. ACCESSIBILITÉ ===== */
 a:focus-visible,
@@ -168,7 +351,7 @@ button:focus-visible {
 /* s'adapte aux petits écrans */
 .bienvenue p {
     font-size: 1.2rem;
-    font-weight: bold;
+    font-weight: 700;
 }
 
 .btn-connecter {
@@ -181,7 +364,7 @@ button:focus-visible {
     background: #c9121f;
     color: white;
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 700;
 }
 
 .btn-secondaire {
@@ -196,3 +379,59 @@ button:focus-visible {
 }
 
 /* zone facile à toucher */
+
+/* ===== 8. FIL DE L'ACCUEIL ===== */
+.fil {
+    max-width: 400px;
+    padding: 0 16px 32px;
+    margin-top: 20px;
+}
+
+.plat {
+    background: white;
+    color: #1a1a1a;
+    border-radius: 12px;
+    /* la carte blanche */
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+.plat-entete {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* pseudo à gauche, date à droite */
+.plat h2 {
+    font-size: 1.1rem;
+    margin: 8px 0;
+}
+
+.plat img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    /* photo carrée */
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.etiquettes {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.etiquettes span {
+    background: #fff3d6;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.plat summary {
+    cursor: pointer;
+    padding: 8px 0;
+    font-weight: bold;
+}
+
+/* "Voir plus" */
