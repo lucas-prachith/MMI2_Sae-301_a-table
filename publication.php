@@ -58,8 +58,10 @@ if (isset($messages[$code])) { ?>
         <button type="button" id="ouvrir">Ouvrir l'appareil photo</button>
         <button type="button" id="prendre" hidden>Prendre la photo</button>
         <button type="button" id="reprendre" hidden>Reprendre</button>
+        <div>
         <label for="photo">Ou choisir une photo</label>
         <input type="file" id="photo" name="photo" accept="image/*" required>
+        </div>
         <button type="button" class="suivant">Valider</button>
     </section>
 

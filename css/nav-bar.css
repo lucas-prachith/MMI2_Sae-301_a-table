@@ -23,8 +23,8 @@
     justify-content: center;
     align-items: center;
     /* zone facile à toucher sur mobile (conforme à Opquast)*/
-    width: 48px;
-    height: 48px;
+    /* width: 48px;
+    height: 48px; */
 }
 
 
