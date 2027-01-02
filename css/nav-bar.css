@@ -5,7 +5,8 @@
     left: 0;
     right: 0;
     background: #1a1a1a;
-    z-index: 10; /* le menu passe devant tout le contenu */
+    z-index: 10;
+    /* le menu passe devant tout le contenu */
 }
 
 
@@ -18,14 +19,35 @@
     padding: 5px 16px 5px 16px;
 }
 
+/* .publication {
+    width: 60px;
+    height: 60px;
+} */
+
 .menu a {
     display: flex;
     justify-content: center;
     align-items: center;
     /* zone facile à toucher sur mobile (conforme à Opquast)*/
-    /* width: 48px;
-    height: 48px; */
+    width: 48px;
+    height: 48px;
 }
+
+/* taille du bouton publication */
+.menu a.publication {
+    width: 60px;
+    height: 60px;
+}
+
+/* le rond rose */
+.menu a.publication img {
+    width: 36px;
+    height: 36px;
+}
+
+/* l'appareil photo */
+
+
 
 
 .menu img {
@@ -54,7 +76,7 @@
 }
 
 /* (Essaye de faire une animationde rebond sur l'icone de navigation) */
-.item-publication img:active{
+.item-publication img:active {
     transform: scale(0.9);
 }
 
