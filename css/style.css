@@ -1,437 +1,140 @@
-*,
-*::after,
-*::before {
-    box-sizing: border-box;
-}
+/* ===== 1. BASE ===== */
+*, *::before, *::after { box-sizing: border-box; }
 
-/* ===== 1. BASE : toutes les pages ===== */
 body {
-    font-family: "Montserrat", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
     margin: 0;
-    /* les bandes touchent les bords */
-    padding-bottom: 90px;
-    /* le menu du bas ne cache pas le contenu */
+    padding-bottom: 90px;                 /* place pour le menu du bas */
+    font-family: "Montserrat", sans-serif;
     color: white;
-    background:
-        url("../images/fond.jpg") center / cover fixed #222;
-    /* image, sinon gris */
+    background: url("../images/fond.jpg") center / cover fixed #222;
 }
 
-h1,
-h2,
-h3,
-h4 {
-    font-family: "Sour Gummy", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
+h1, h2, h3, h4 { font-family: "Sour Gummy", sans-serif; font-weight: 400; }
+
+button, input, textarea { font-family: inherit; font-size: 16px; }
+label { display: block; margin-bottom: 4px; font-weight: 700; }
+
+input {
+    width: 100%; padding: 10px 14px; margin-bottom: 16px;
+    border: 1px solid #1a1a1a; border-radius: 20px;
 }
+input:focus-visible { outline: 3px solid #c9121f; }
 
+/* ===== 2. ACCESSIBILITÉ ===== */
+a:focus-visible, button:focus-visible { outline: 3px solid #ffd54a; }
+.evitement { position: absolute; left: -999px; }
+.evitement:focus { left: 8px; top: 8px; z-index: 20; padding: 8px; background: #1a1a1a; color: white; }
+.cache { position: absolute; left: -999px; }   /* lu mais invisible */
 
-/* ===== 4. PAGES DE COMPTE ===== */
-.compte {
-    margin-top: 100px;
-    max-width: 400px;
-    /* margin: auto; */
-    padding: 24px;
-}
+.menu { z-index: 10; }                         /* le menu passe devant les photos */
 
-/* colonne centrée */
-.compte h1 {
-    margin-bottom: 8px;
-}
-
-.compte a {
-    color: white;
-    font-weight: 700;
-}
-
-.carte {
-    background: rgba(255, 255, 255, .85);
-    color: #1a1a1a;
-    /* cadre clair */
-    border-radius: 8px;
-    padding: 16px;
-}
-
-.carte label {
-    display: block;
-    margin-bottom: 4px;
-    font-weight: 700;
-}
-
-.carte input {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 10px 14px;
-    margin-bottom: 16px;
-    border: 1px solid #1a1a1a;
-    border-radius: 20px;
-    font-size: 1rem;
-}
-
-.carte input:focus-visible {
-    outline: 3px solid #c9121f;
-}
-
-/* champ en cours de saisie */
+/* ===== 3. PAGES DE COMPTE ===== */
+.compte { max-width: 400px; margin-top: 100px; padding: 24px; }
+.compte h1 { margin-bottom: 8px; }
+.compte a { color: white; font-weight: 700; }
+.carte { padding: 16px; border-radius: 8px; background: rgba(255,255,255,.85); color: #1a1a1a; }
 .carte button {
-    font-family: "Montserrat", sans-serif;
-    display: block;
-    margin-left: auto;
-    /* pousse le bouton à droite */
-    padding: 10px 18px;
-    border: 0;
-    border-radius: 8px;
-    background: #c9121f;
-    color: white;
-    font-weight: 700;
-    cursor: pointer;
+    display: block; margin-left: auto; padding: 10px 18px;
+    border: 0; border-radius: 8px; background: #c9121f; color: white;
+    font-weight: 700; cursor: pointer;
 }
+.erreur { color: #a30f19; font-weight: 700; text-align: center; }
 
-.erreur {
-    color: #a30f19;
-    font-weight: 700;
-    text-align: center;
-}
-
-/* ===== 5. PUBLICATION ===== */
-/* #video,
-#apercu {
-    max-width: 100%;
-} */
-
-/* ===== 5. PUBLICATION ===== */
-
-/* IMPORTANT : ce qui est "hidden" reste caché, même avec les display du dessous */
-#formulaire [hidden] {
-    display: none;
-}
-
-.titre-publication {
-    text-align: center;
-    font-size: 1.4rem;
-    margin: 24px 16px 16px;
-}
-
-/* la colonne centrée */
-.formulaire {
-    max-width: 400px;
-    margin: auto;
-    padding: 0 16px 32px;
-}
-
-/* chaque étape empile ses éléments */
-.etape {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-    margin-inline: 24px;
-}
-
-.etape h2 {
-    margin: 0;
-    text-align: center;
-    font-size: 1.2rem;
-}
-
-/* cadre blanc pour toutes les étapes SAUF la première (la photo) */
-.etape:not(:first-of-type) {
-    background: white;
-    color: #1a1a1a;
-    border-radius: 8px;
-    padding: 16px;
-}
-
-.etape:not(:first-of-type) h2 {
-    color: #c9121f;
-}
-
-/* photo : direct de la caméra et aperçu */
-#video,
-#apercu {
-    display: block;
-    width: 100%;
-    max-height: 55vh;
-    /* laisse la place aux boutons */
-    object-fit: cover;
-    /* remplit le cadre sans déformer */
-    border: 3px solid white;
-    border-radius: 12px;
-}
-
-/* champs de saisie */
-.etape label {
-    font-weight: bold;
-}
-
-.etape input[type="text"],
-.etape textarea {
-    width: 100%;
-    padding: 10px 14px;
-    border: 1px solid #1a1a1a;
-    border-radius: 12px;
-    font: inherit;
-    /* même police que la page */
-}
-
-.etape textarea {
-    min-height: 90px;
-    resize: vertical;
-}
-
-.etape input:user-invalid,
-.etape textarea:user-invalid {
-    border-color: #c9121f;
-}
-
-/* erreur */
-
-/* type de plat : les 3 choix sur une ligne */
-.etape fieldset {
-    border: 0;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-}
-
-.etape legend {
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-.etape input[type="radio"] {
-    width: 20px;
-    height: 20px;
-    accent-color: #c9121f;
-    vertical-align: middle;
-}
-
-/* boutons blancs (ouvrir, reprendre) */
-.etape button {
-    align-self: center;
-    /* ne prend pas toute la largeur */
-    padding: 12px 20px;
-    border: 1px solid #1a1a1a;
-    border-radius: 10px;
-    background: white;
-    color: #1a1a1a;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-/* boutons rouges (valider, suivant, publier) */
-.etape .suivant,
-.etape button[type="submit"] {
-    background: #c9121f;
-    color: white;
-    border-color: #c9121f;
-}
-
-/* le déclencheur rond, comme un appareil photo */
-.etape #prendre {
-    width: 68px;
-    height: 68px;
-    padding: 0;
-    border-radius: 50%;
-    border: 4px solid #bbb;
-    font-size: 0;
-    /* texte invisible, mais toujours lu par les lecteurs d'écran */
-}
-
-/* la photo ne déborde pas */
-
-.pastilles {
-    align-self: center;
-    /* centrée, sans être étirée par flexbox */
-    width: 157px;
-    /* sa taille d'origine */
-    max-width: 100%;
-}
-
-.label-container {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-#resume-photo {
-    align-self: center;
-    width: 140px;
-    height: 190px;
-    object-fit: cover;
-    border-radius: 8px;
-}
-
-/* recadre sans déformer */
-#resume {
-    margin: 0;
-}
-
-#resume dt {
-    font-weight: bold;
-    margin-top: 10px;
-}
-
-#resume dd {
-    margin: 0;
-    overflow-wrap: anywhere;
-}
-
-/* les longs mots passent à la ligne */
-
-/* ===== 6. ACCESSIBILITÉ ===== */
-a:focus-visible,
-button:focus-visible {
-    outline: 3px solid #ffd54a;
-}
-
-/* clavier */
-.evitement {
-    position: absolute;
-    left: -999px;
-}
-
-/* caché... */
-.evitement:focus {
-    left: 8px;
-    top: 8px;
-    z-index: 2;
-    background: #1a1a1a;
-    color: white;
-    padding: 8px;
-}
-
-/* ...visible avec Tab */
-
-
-
-
-
-
-/* ===== 7. ÉCRAN DE BIENVENUE ============================== */
-.page-bienvenue {
-    padding-bottom: 0;
-}
-
-/* pas de menu du bas ici */
-
+/* ===== 4. ÉCRAN DE BIENVENUE ===== */
+.page-bienvenue { padding-bottom: 0; }
 .bienvenue {
-    min-height: 100vh;
-    /* prend toute la hauteur de l'écran */
-    box-sizing: border-box;
-    /* le padding est compris dedans */
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    /* éléments les uns sous les autres */
-    justify-content: center;
-    /* centrés en hauteur */
-    align-items: center;
-    /* centrés en largeur */
-    gap: 16px;
-    /* espace entre eux */
-    text-align: center;
+    min-height: 100vh; padding: 24px; gap: 16px; text-align: center;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
 }
-
-.bienvenue h1 {
-    margin: 0;
-}
-
-.bienvenue h1 img {
-    width: 100%;
-    max-width: 350px;
-}
-
-/* s'adapte aux petits écrans */
-.bienvenue p {
-    font-size: 1.2rem;
-    font-weight: 700;
-}
-
+.bienvenue h1 { margin: 0; }
+.bienvenue h1 img { width: 100%; max-width: 350px; }
+.bienvenue p { font-size: 1.2rem; font-weight: 700; }
 .btn-connecter {
-    /* bouton rouge */
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 240px;
-    padding: 12px;
-    border-radius: 10px;
-    background: #c9121f;
-    color: white;
-    text-decoration: none;
-    font-weight: 700;
+    width: 100%; max-width: 240px; padding: 12px; border-radius: 10px;
+    background: #c9121f; color: white; font-weight: 700; text-decoration: none;
+}
+.btn-secondaire { background: white; color: #1a1a1a; }
+.lien-visiteur { color: white; padding: 12px; }
+
+/* ===== 5. PUBLICATION ===== */
+#formulaire [hidden] { display: none; }
+#formulaire { max-width: 400px; margin: auto; padding: 0 16px 32px; }
+.titre-publication { text-align: center; font-size: 1.4rem; margin: 24px 16px 16px; }
+
+.etape { display: flex; flex-direction: column; gap: 30px; margin-inline: 24px; }
+.etape h2 { margin: 0; text-align: center; font-size: 1.2rem; }
+.etape:not(:first-of-type) { padding: 16px; border-radius: 8px; background: white; color: #1a1a1a; }
+.etape:not(:first-of-type) h2 { color: #c9121f; }
+
+#video, #apercu {
+    display: block; width: 100%; max-height: 55vh; object-fit: cover;
+    border: 3px solid white; border-radius: 12px;
 }
 
-.btn-secondaire {
-    background: white;
-    color: #1a1a1a;
+.etape input[type="text"] { border-radius: 12px; }
+.etape textarea {
+    width: 100%; min-height: 90px; padding: 10px 14px; resize: vertical;
+    border: 1px solid #1a1a1a; border-radius: 12px;
+}
+.etape input:user-invalid, .etape textarea:user-invalid { border-color: #c9121f; }
+
+.etape fieldset { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; padding: 0; border: 0; }
+.etape legend { margin-bottom: 8px; font-weight: 700; }
+.etape input[type="radio"] { width: 20px; height: 20px; accent-color: #c9121f; vertical-align: middle; }
+
+.etape button {
+    align-self: center; padding: 12px 20px;
+    border: 1px solid #1a1a1a; border-radius: 10px; background: white; color: #1a1a1a;
+    font-weight: 700; cursor: pointer;
+}
+.etape .suivant, .etape button[type="submit"] { background: #c9121f; border-color: #c9121f; color: white; }
+.etape #prendre { width: 68px; height: 68px; padding: 0; border: 4px solid #bbb; border-radius: 50%; font-size: 0; }
+
+.pastilles { align-self: center; width: 157px; max-width: 100%; }
+.label-container { display: flex; flex-direction: column; gap: 5px; }
+
+#resume-photo { align-self: center; width: 140px; height: 190px; object-fit: cover; border-radius: 8px; }
+#resume { margin: 0; }
+#resume dt { margin-top: 10px; font-weight: 700; }
+#resume dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ===== 6. FIL DE L'ACCUEIL ===== */
+.fil { max-width: 400px; margin-top: 20px; padding: 0 16px 32px; }
+
+.lancer-combat {
+    display: block; margin-bottom: 16px; padding: 12px; border-radius: 24px; text-align: center;
+    background: linear-gradient(90deg, #ff9a8b, #d4f7d4);
+    color: #a30f19; font-weight: 700; text-decoration: none;
 }
 
-/* écrit après : il l'emporte */
-.lien-visiteur {
-    color: white;
-    padding: 12px;
+.plat { margin-bottom: 16px; padding: 12px; border-radius: 12px; background: white; color: #1a1a1a; }
+.plat-entete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.auteur { display: flex; align-items: center; gap: 8px; }
+.plat h2 { margin: 8px 0; font-size: 1.1rem; }
+.plat img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+.plat .avatar { width: 40px; height: 40px; border-radius: 50%; background: #444; }
+
+.plat-photo { position: relative; }
+.plat-photo .ouvrir-com {
+    position: absolute; right: 8px; bottom: 8px; width: 60px; height: 60px; padding: 10px;
+    border: 2px solid black; border-radius: 50%; background: white; cursor: pointer;
 }
+.plat img.icon-com { width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; border-radius: 0; }
 
-/* zone facile à toucher */
+.plat-bas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+.plat-bas details[open] { width: 100%; }
+.plat summary { padding: 8px 0; font-weight: 700; cursor: pointer; }
+.etiquettes { display: flex; flex-wrap: wrap; gap: 8px; }
+.etiquettes span { padding: 4px 10px; border-radius: 6px; background: #fff3d6; }
 
-/* ===== 8. FIL DE L'ACCUEIL ===== */
-.fil {
-    max-width: 400px;
-    padding: 0 16px 32px;
-    margin-top: 20px;
+/* ===== 7. COMMENTAIRES ===== */
+.commentaires {
+    width: 100%; max-width: 400px; max-height: 70vh; margin: auto auto 0;
+    border: 0; border-radius: 24px 24px 0 0;
 }
-
-.plat {
-    background: white;
-    color: #1a1a1a;
-    border-radius: 12px;
-    /* la carte blanche */
-    padding: 12px;
-    margin-bottom: 16px;
-}
-
-.plat-entete {
-    display: flex;
-    justify-content: space-between;
-}
-
-/* pseudo à gauche, date à droite */
-.plat h2 {
-    font-size: 1.1rem;
-    margin: 8px 0;
-}
-
-.plat img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1;
-    /* photo carrée */
-    object-fit: cover;
-    border-radius: 8px;
-}
-
-.etiquettes {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.etiquettes span {
-    background: #fff3d6;
-    padding: 4px 10px;
-    border-radius: 6px;
-}
-
-.plat summary {
-    cursor: pointer;
-    padding: 8px 0;
-    font-weight: bold;
-}
-
-/* "Voir plus" */
+.com-entete { display: flex; justify-content: space-between; align-items: center; }
+.com-liste { padding: 0; list-style: none; }
+.com-liste li { margin-bottom: 8px; padding: 8px; border: 1px solid #ccc; border-radius: 8px; }
+.com-form { position: sticky; bottom: -1em; padding: 8px 0 1em; border-top: 1px solid #ccc; background: white; }
+.com-form textarea { width: 100%; }
+.com-form button { padding: 10px 18px; border: 0; border-radius: 8px; background: #c9121f; color: white; }

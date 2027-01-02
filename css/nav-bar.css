@@ -5,6 +5,7 @@
     left: 0;
     right: 0;
     background: #1a1a1a;
+    z-index: 10; /* le menu passe devant tout le contenu */
 }
 
 
@@ -40,11 +41,11 @@
     transform: translateX(-50%);
 } */
 
-.menu .item-publication {
+.item-publication {
     transform: translateY(-20px);
 }
 
-.menu .item-publication img {
+.item-publication img {
     width: 36px;
     height: 36px;
     cursor: pointer;
@@ -53,12 +54,12 @@
 }
 
 /* (Essaye de faire une animationde rebond sur l'icone de navigation) */
-.menu .item-publication img:active{
+.item-publication img:active{
     transform: scale(0.9);
 }
 
 /* recentre de la moitié de sa largeur et ajoute un cercle de fond*/
-.menu .publication {
+.publication {
     margin-inline: auto;
     width: 60px;
     height: 60px;
